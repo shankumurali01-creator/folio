@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Murali | Portfolio</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f1f4f9;
+    color: #222;
+}
+
+.container {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 25px;
+}
+
+.card {
+    background: white;
+    padding: 30px;
+    border-radius: 18px;
+    box-shadow: 0 5px 25px #00000012;
+    margin-bottom: 20px;
+}
+
+h1, h2 {
+    color: #142b50;
+}
+
+h2 {
+    margin-bottom: 15px;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 13px;
+    margin: 8px 0 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+button {
+    background: #1756a9;
+    color: white;
+    border: none;
+    padding: 13px 22px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+button:hover {
+    background: #103b79;
+}
+
+#portfolio {
+    display: none;
+}
+
+.profile {
+    text-align: center;
+    padding: 35px 15px;
+    background: #142b50;
+    color: white;
+    border-radius: 16px;
+}
+
+.profile img {
+    width: 145px;
+    height: 145px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid white;
+    margin-bottom: 15px;
+}
+
+.profile h1 {
+    color: white;
+    font-size: 30px;
+}
+
+.profile p {
+    margin-top: 10px;
+    color: #dbeafe;
+}
+
+.section {
+    margin-top: 22px;
+}
+
+.section h2 {
+    border-bottom: 2px solid #1756a9;
+    padding-bottom: 8px;
+}
+
+.section p {
+    line-height: 1.8;
+    color: #555;
+    white-space: pre-line;
+}
+
+.skills span {
+    display: inline-block;
+    background: #e7efff;
+    color: #1756a9;
+    padding: 10px 16px;
+    margin: 5px;
+    border-radius: 20px;
+}
+
+.contact a {
+    color: #1756a9;
+    text-decoration: none;
+}
+
+.actions {
+    text-align: center;
+    margin-top: 20px;
+}
+
+@media(max-width:600px) {
+    .container {
+        padding: 12px;
+        margin: 15px auto;
+    }
+
+    .card {
+        padding: 18px;
+    }
+
+    .profile h1 {
+        font-size: 25px;
+    }
+}
+
+@media print {
+    body {
+        background: white;
+    }
+
+    .container {
+        margin: 0;
+        max-width: 100%;
+    }
+
+    .actions, #formCard {
+        display: none !important;
+    }
+
+    #portfolio {
+        display: block !important;
+    }
+
+    .card {
+        box-shadow: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- PERSONAL DETAILS FORM -->
+
+<div class="card" id="formCard">
+
+<h1>Create Your Portfolio</h1>
+<p>Enter your details to generate your personal portfolio.</p>
+
+<form id="profileForm">
+
+<label>Profile Photo</label>
+<input type="file" id="photo" accept="image/*">
+
+<label>Full Name</label>
+<input type="text" id="name" value="Murali" required>
+
+<label>Professional Title</label>
+<input type="text" id="role" placeholder="B.Tech Student">
+
+<label>About Me</label>
+<textarea id="about" placeholder="Write about yourself"></textarea>
+
+<label>Education</label>
+<textarea id="education" placeholder="College, Branch, Year"></textarea>
+
+<label>Technical Skills</label>
+<input type="text" id="skills" placeholder="HTML, CSS, JavaScript, C">
+
+<label>Projects</label>
+<textarea id="projects" placeholder="Enter your projects"></textarea>
+
+<label>Email Address</label>
+<input type="email" id="email" placeholder="your@email.com">
+
+<label>Phone Number (optional)</label>
+<input type="tel" id="phone" placeholder="Your phone number">
+
+<label>GitHub Profile</label>
+<input type="url" id="github" placeholder="https://github.com/username">
+
+<label>LinkedIn Profile</label>
+<input type="url" id="linkedin" placeholder="https://linkedin.com/in/username">
+
+<button type="submit">Generate My Portfolio</button>
+
+</form>
+</div>
+
+<!-- GENERATED PORTFOLIO -->
+
+<div id="portfolio" class="card">
+
+<div class="profile">
+
+<img id="displayPhoto"
+src="https://placehold.co/300x300?text=Your+Photo"
+alt="Profile Photo">
+
+<h1 id="displayName">Murali</h1>
+<p id="displayRole">B.Tech Student</p>
+
+</div>
+
+<div class="section">
+<h2>About Me</h2>
+<p id="displayAbout"></p>
+</div>
+
+<div class="section">
+<h2>Education</h2>
+<p id="displayEducation"></p>
+</div>
+
+<div class="section">
+<h2>Technical Skills</h2>
+<div class="skills" id="displaySkills"></div>
+</div>
+
+<div class="section">
+<h2>My Projects</h2>
+<p id="displayProjects"></p>
+</div>
+
+<div class="section contact">
+<h2>Contact Me</h2>
+<p id="displayEmail"></p>
+<p id="displayPhone"></p>
+<p id="displayGithub"></p>
+<p id="displayLinkedin"></p>
+</div>
+
+<div class="actions">
+<button onclick="window.print()">Download / Save Resume PDF</button>
+<button onclick="editProfile()">Edit Details</button>
+</div>
+
+</div>
+</div>
+
+<script>
+
+const form = document.getElementById("profileForm");
+
+form.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const get = id => document.getElementById(id).value.trim();
+
+    document.getElementById("displayName").textContent = get("name");
+    document.getElementById("displayRole").textContent = get("role");
+    document.getElementById("displayAbout").textContent = get("about");
+    document.getElementById("displayEducation").textContent = get("education");
+    document.getElementById("displayProjects").textContent = get("projects");
+
+    const skills = get("skills").split(",").map(s => s.trim()).filter(Boolean);
+
+    const skillsBox = document.getElementById("displaySkills");
+    skillsBox.replaceChildren();
+
+    skills.forEach(skill => {
+        const span = document.createElement("span");
+        span.textContent = skill;
+        skillsBox.appendChild(span);
+    });
+
+    document.getElementById("displayEmail").textContent =
+        get("email") ? "Email: " + get("email") : "";
+
+    document.getElementById("displayPhone").textContent =
+        get("phone") ? "Phone: " + get("phone") : "";
+
+    document.getElementById("displayGithub").textContent =
+        get("github") ? "GitHub: " + get("github") : "";
+
+    document.getElementById("displayLinkedin").textContent =
+        get("linkedin") ? "LinkedIn: " + get("linkedin") : "";
+
+    const file = document.getElementById("photo").files[0];
+
+    if (file) {
+        document.getElementById("displayPhoto").src =
+            URL.createObjectURL(file);
+    }
+
+    document.getElementById("formCard").style.display = "none";
+    document.getElementById("portfolio").style.display = "block";
+
+    window.scrollTo(0, 0);
+});
+
+function editProfile() {
+    document.getElementById("portfolio").style.display = "none";
+    document.getElementById("formCard").style.display = "block";
+    window.scrollTo(0, 0);
+}
+
+</script>
+
+</body>
+</html>
